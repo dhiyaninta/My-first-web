@@ -547,7 +547,7 @@
       <!-- Navigasi -->
       <nav class="flex items-center justify-between gap-4">
          <a href="#" class="flex items-center gap-2.5">
-            <!-- Mini Logo SVG  nanti diganti-->
+            //Mini Logo SVG  nanti diganti
             <svg class="w-7 h-7 text-cream" viewBox="0 0 36 36" fill="none">
               <circle cx="18" cy="18" r="13" stroke="currentColor" stroke-width="1.5" stroke-dasharray="3 3" opacity="0.6"/>
               <path d="M18 10C15.2386 10 13 12.2386 13 15C13 18.75 18 24 18 24C18 24 23 18.75 23 15C23 12.2386 20.7614 10 18 10Z" fill="#F5F2E8"/>
@@ -1278,26 +1278,101 @@
   </script>
   <script>
   // TRANSISI HALAMAN PEMBUKA KE LOGIN
-  function startCivicRadar() {
+   function startCivicRadar() {
     const welcome = document.getElementById('welcomeScreen');
     const auth = document.getElementById('authScreen');
-
-    if (!welcome || !auth) {
-      console.error('Elemen halaman pembuka atau login tidak ditemukan!');
-      return;
-    }
-
+    if (!welcome || !auth) return;
     welcome.classList.add('welcome-exit');
-
     setTimeout(() => {
       welcome.classList.add('hidden');
-
       auth.classList.remove('hidden');
       auth.classList.add('auth-show');
-
       window.scrollTo(0, 0);
     }, 850);
   }
-</script>
+
+  function switchAuthTab(tab) {
+    const loginForm = document.getElementById('loginForm');
+    const registerForm = document.getElementById('registerForm');
+    const loginBtn = document.getElementById('tabLoginBtn');
+    const registerBtn = document.getElementById('tabRegisterBtn');
+    document.getElementById('authAlert').classList.add('hidden');
+    const isLogin = tab === 'login';
+    loginForm.classList.toggle('hidden', !isLogin);
+    registerForm.classList.toggle('hidden', isLogin);
+    loginBtn.className = isLogin
+      ? 'px-5 py-2 rounded-full text-xs font-bold bg-forest text-cream transition'
+      : 'px-5 py-2 rounded-full text-xs font-bold text-stoneMuted hover:text-forest transition';
+    registerBtn.className = !isLogin
+      ? 'px-5 py-2 rounded-full text-xs font-bold bg-forest text-cream transition'
+      : 'px-5 py-2 rounded-full text-xs font-bold text-stoneMuted hover:text-forest transition';
+  }
+
+  function showAuthMessage(message, success = false) {
+    const box = document.getElementById('authAlert');
+    box.textContent = message;
+    box.className = success
+      ? 'mb-5 px-4 py-3 rounded-2xl text-xs font-medium border border-emerald-200 bg-emerald-50 text-emerald-800'
+      : 'mb-5 px-4 py-3 rounded-2xl text-xs font-medium border border-red-200 bg-red-50 text-red-700';
+  }
+
+  // Registrasi demo disimpan di browser perangkat ini.
+  function handleRegister(event) {
+    event.preventDefault();
+    const name = document.getElementById('regName').value.trim();
+    const domicile = document.getElementById('regDomicile').value.trim();
+    const email = document.getElementById('regEmail').value.trim().toLowerCase();
+    const password = document.getElementById('regPassword').value;
+    if (!name || !domicile || !email || password.length < 6) {
+      showAuthMessage('Lengkapi semua data. Kata sandi minimal 6 karakter.');
+      return;
+    }
+    const users = JSON.parse(localStorage.getItem('civicRadarUsers') || '[]');
+    if (users.some(user => user.email === email)) {
+      showAuthMessage('Email sudah terdaftar. Silakan masuk.');
+      return;
+    }
+    users.push({ name, domicile, email, password });
+    localStorage.setItem('civicRadarUsers', JSON.stringify(users));
+    document.getElementById('loginEmail').value = email;
+    document.getElementById('loginPassword').value = '';
+    switchAuthTab('login');
+    showAuthMessage('Akun berhasil dibuat. Silakan masuk.', true);
+  }
+
+  function handleLogin(event) {
+    event.preventDefault();
+    const email = document.getElementById('loginEmail').value.trim().toLowerCase();
+    const password = document.getElementById('loginPassword').value;
+    const users = JSON.parse(localStorage.getItem('civicRadarUsers') || '[]');
+    const user = users.find(item => item.email === email && item.password === password);
+    if (!user) {
+      showAuthMessage('Email atau kata sandi salah. Jika belum punya akun, silakan daftar.');
+      return;
+    }
+    masukDashboard(user.name);
+  }
+
+  function loginAsGuest() { masukDashboard('Tamu'); }
+
+  function masukDashboard(name) {
+    document.getElementById('authScreen').classList.add('hidden');
+    document.getElementById('authScreen').classList.remove('auth-show');
+    document.getElementById('mainScreen').classList.remove('hidden');
+    document.getElementById('navUserName').textContent = name;
+    document.getElementById('userAvatarInitial').textContent = name.charAt(0).toUpperCase();
+    window.scrollTo(0, 0);
+    setTimeout(() => map.invalidateSize(), 300);
+  }
+
+  function logoutUser() {
+    document.getElementById('mainScreen').classList.add('hidden');
+    document.getElementById('authScreen').classList.remove('hidden');
+    document.getElementById('authScreen').classList.add('auth-show');
+    document.getElementById('loginPassword').value = '';
+    switchAuthTab('login');
+    window.scrollTo(0, 0);
+  }
+  </script>
 </body>
 </html>
