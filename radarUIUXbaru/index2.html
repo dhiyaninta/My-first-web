@@ -486,45 +486,7 @@
             <span class="w-8 h-8 rounded-full bg-cream text-forest flex items-center justify-center">&rarr;</span>
           </button>
         </form>
- <!-- FORM REGISTER -->
-        <form id="registerForm" onsubmit="handleRegister(event)" class="hidden space-y-4">
-          <div>
-            <h2 class="editorial-title text-3xl md:text-4xl font-semibold text-forest">Buat Akun Warga</h2>
-            <p class="text-xs text-stoneMuted mt-1">Data akun &amp; laporan Anda tersimpan otomatis di perangkat ini.</p>
-          </div>
-
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2">
-            <div>
-              <label for="regName" class="block text-[11px] uppercase tracking-wider text-stoneMuted font-bold mb-1.5 ml-3">Nama Lengkap</label>
-              <input type="text" id="regName" required placeholder="Contoh: Dhiyaninta A."
-                class="w-full px-5 py-3.5 rounded-full bg-cream/60 border border-forest/20 text-sm text-forest placeholder:text-stoneMuted/50 focus:outline-none focus:border-forest transition" />
-            </div>
-            <div>
-              <label for="regDomicile" class="block text-[11px] uppercase tracking-wider text-stoneMuted font-bold mb-1.5 ml-3">Domisili Kota</label>
-              <input type="text" id="regDomicile" required placeholder="Contoh: Kota Malang"
-                class="w-full px-5 py-3.5 rounded-full bg-cream/60 border border-forest/20 text-sm text-forest placeholder:text-stoneMuted/50 focus:outline-none focus:border-forest transition" />
-            </div>
-          </div>
-
-          <div>
-            <label for="regEmail" class="block text-[11px] uppercase tracking-wider text-stoneMuted font-bold mb-1.5 ml-3">Alamat Email</label>
-            <input type="email" id="regEmail" required placeholder="nama@email.com"
-              class="w-full px-5 py-3.5 rounded-full bg-cream/60 border border-forest/20 text-sm text-forest placeholder:text-stoneMuted/50 focus:outline-none focus:border-forest transition" />
-          </div>
-
-          <div>
-            <label for="regPassword" class="block text-[11px] uppercase tracking-wider text-stoneMuted font-bold mb-1.5 ml-3">Kata Sandi (Min. 6 Karakter)</label>
-            <input type="password" id="regPassword" minlength="6" required placeholder="Buat kata sandi aman"
-              class="w-full px-5 py-3.5 rounded-full bg-cream/60 border border-forest/20 text-sm text-forest placeholder:text-stoneMuted/50 focus:outline-none focus:border-forest transition" />
-          </div>
-
-          <button type="submit"
-            class="w-full mt-4 flex items-center justify-between bg-forest text-cream pl-6 pr-2 py-2.5 rounded-full text-xs font-bold tracking-wide hover:bg-forest/90 transition shadow-lg">
-            <span>Daftar &amp; Masuk Dashboard</span>
-            <span class="w-8 h-8 rounded-full bg-cream text-forest flex items-center justify-center">&rarr;</span>
-          </button>
-        </form>
-
+ 
         <!-- Opsi Masuk Tamu -->
         <div class="mt-6 pt-5 border-t border-forest/10 flex items-center justify-between text-xs text-stoneMuted">
           <span>Ingin langsung melihat peta publik?</span>
@@ -536,7 +498,8 @@
 
     </div>
   </div>
-
+   <!-- HALAMAN UTAMA CIVICRADAR: disembunyikan sampai login -->
+  <div id="mainScreen" class="hidden">
   <!-- HERO SECTION -->
   <header class="relative bg-forest text-cream overflow-hidden rounded-b-[2.5rem] shadow-xl">
     <div class="absolute inset-0 opacity-35 bg-cover bg-center"
@@ -844,6 +807,8 @@
       Techcomfest 2027 &bull; Smart Governance &amp; Public Service (SDGs 16)
     </div>
   </footer>
+  <!-- PENUTUP DASHBOARD -->
+</div>
 
   <!-- LIGHTBOX: perbesar foto bukti -->
   <div id="lightbox" class="hidden fixed inset-0 z-[9999] bg-black/85 flex items-center justify-center p-4" onclick="closeLightbox()">
