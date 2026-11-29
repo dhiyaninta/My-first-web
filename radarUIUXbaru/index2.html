@@ -98,20 +98,26 @@
 
       .welcome-logo svg { width: 75px; height: 75px; }
 
-      welcome-brand-name {
-      font-family: 'Plus Jakarta Sans', sans-serif;
-      font-size: 44px;
-      font-weight: 700;
-      letter-spacing: -0.5px;
-    }
+      .welcome-brand-name {
+        font-family: 'Plus Jakarta Sans', sans-serif;
+        font-size: 44px;
+        font-weight: 700;
+        letter-spacing: -0.5px;
+      }
+
+      .welcome-copy {
+        margin-top: 35px;
+        animation: welcomeFadeUp 1s ease both;
+      }
 
       .welcome-copy h1 {
-      font-family: 'Cormorant Garamond', serif;
-      font-size: clamp(36px, 5vw, 56px);
-      line-height: 1.15;
-      font-weight: 600;
-      letter-spacing: -0.5px;
-    }
+        font-family: 'Plus Jakarta Sans', sans-serif;
+        font-size: clamp(34px, 5vw, 52px);
+        line-height: 1.2;
+        font-weight: 400;
+        letter-spacing: -1.8px;
+      }
+
       .welcome-copy p {
         font-family: 'Plus Jakarta Sans', sans-serif;
         font-weight: 400;
@@ -616,7 +622,7 @@
     <section id="lapor-form" class="max-w-6xl mx-auto px-6 py-12">
       <div class="relative bg-forest rounded-[2rem] p-8 md:p-12 text-cream overflow-hidden shadow-xl">
         <div class="absolute inset-0 opacity-50 bg-cover bg-center"
-            style="background-image: url('./A beautiful street in Malang City.jpg');"></div>
+          style="background-image: url('./A beautiful street in Malang City.jpg');"></div>
         <div class="absolute inset-0 bg-gradient-to-r from-forest via-forest/80 to-forest/40"></div>
 
         <div class="relative grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
