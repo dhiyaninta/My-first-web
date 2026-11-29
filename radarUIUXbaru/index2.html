@@ -11,7 +11,7 @@
     <!-- Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600;1,700&display=swap" rel="stylesheet">
 
     <!-- Leaflet -->
     <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
@@ -29,9 +29,10 @@
               stoneMuted: '#5C5B55'
             },
             fontFamily: {
-              serif: ['Cormorant Garamond', 'serif'],
+              serif: ['Plus Jakarta Sans', 'sans-serif'],
               sans: ['Plus Jakarta Sans', 'sans-serif'],
-              helvetica: ['"Helvetica Neue"', 'Helvetica', 'Arial', 'sans-serif']
+              mono: ['Plus Jakarta Sans', 'sans-serif'],
+              helvetica: ['Plus Jakarta Sans', 'sans-serif']
             }
           }
         }
@@ -149,7 +150,7 @@
       .auth-show { animation: none; }
 
       /* Isi halaman login (panel "Suara warga..." dan form): naik pelan dari bawah
-        sambil memudar masuk, sama seperti teks di halaman pembuka.
+         sambil memudar masuk, sama seperti teks di halaman pembuka.
          Latar/background kartu tidak ikut beranimasi, tetap tampil diam. */
       .auth-fade-up {
         /* "backwards" (bukan "both"): setelah animasi selesai, tidak ada transform yang
@@ -171,8 +172,11 @@
         overflow-x: hidden;
       }
 
-      .editorial-title { font-family: 'Cormorant Garamond', serif; }
-      .font-helvetica { font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; }
+      .editorial-title { font-family: 'Plus Jakarta Sans', sans-serif; }
+      .font-helvetica { font-family: 'Plus Jakarta Sans', sans-serif; }
+
+      /* Popup & kontrol peta (Leaflet) ikut memakai font yang sama */
+      .leaflet-container { font-family: 'Plus Jakarta Sans', sans-serif; }
 
       #radarMap {
         height: 400px;
@@ -328,7 +332,7 @@
 
       <!-- Panel kanan: form -->
       <div class="lg:col-span-7 p-8 md:p-12 flex flex-col justify-center bg-white">
-       <div class="auth-fade-up flex flex-col">
+      <div class="auth-fade-up flex flex-col">
         <div class="inline-flex p-1 rounded-full bg-cream border border-forest/15 self-start mb-8">
           <button type="button" id="tabLoginBtn" onclick="switchAuthTab('login')"
             class="px-5 py-2 rounded-full text-xs font-bold bg-forest text-cream transition">
@@ -413,7 +417,7 @@
             Lanjut sebagai Tamu &rarr;
           </button>
         </div>
-      </div>
+       </div>
       </div>
     </div>
   </div>
@@ -622,7 +626,7 @@
     <section id="lapor-form" class="max-w-6xl mx-auto px-6 py-12">
       <div class="relative bg-forest rounded-[2rem] p-8 md:p-12 text-cream overflow-hidden shadow-xl">
         <div class="absolute inset-0 opacity-50 bg-cover bg-center"
-          style="background-image: url('./A beautiful street in Malang City.jpg');"></div>
+            style="background-image: url('./A beautiful street in Malang City.jpg');"></div>
         <div class="absolute inset-0 bg-gradient-to-r from-forest via-forest/80 to-forest/40"></div>
 
         <div class="relative grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
