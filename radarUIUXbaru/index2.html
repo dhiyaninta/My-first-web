@@ -1,4 +1,4 @@
-  <!DOCTYPE html>
+<!DOCTYPE html>
   <html lang="id" class="scroll-smooth">
   <head>
     <meta charset="UTF-8" />
@@ -148,6 +148,12 @@
          Efek halus datang dari halaman pembuka yang meredup di atasnya. */
       .auth-show { animation: none; }
 
+      /* Seluruh halaman login (panel "Suara warga..." dan form): naik pelan dari bawah
+         sambil memudar masuk, sama seperti teks di halaman pembuka */
+      .auth-fade-up {
+        animation: welcomeFadeUp 1s ease both;
+      }
+
       @media (max-width: 640px) {
         .welcome-logo { width: 85px; height: 85px; }
         .welcome-logo svg { width: 58px; height: 58px; }
@@ -235,6 +241,7 @@
       @media (prefers-reduced-motion: reduce) {
         .reveal-text { opacity: 1; transform: none; transition: none; }
         #welcomeScreen { transition-duration: 0.01s; }
+        .auth-fade-up { animation: none; }
       }
     </style>
   </head>
@@ -277,7 +284,7 @@
 
   <!-- ================= HALAMAN LOGIN ================= -->
   <div id="authScreen" class="hidden min-h-screen flex items-center justify-center p-4 md:p-8 bg-cream">
-    <div class="w-full max-w-5xl bg-white rounded-[2.5rem] border border-forest/15 shadow-2xl overflow-hidden grid grid-cols-1 lg:grid-cols-12">
+    <div class="auth-fade-up w-full max-w-5xl bg-white rounded-[2.5rem] border border-forest/15 shadow-2xl overflow-hidden grid grid-cols-1 lg:grid-cols-12">
 
       <!-- Panel kiri: branding -->
       <div class="lg:col-span-5 bg-forest text-cream p-8 md:p-12 flex flex-col justify-between relative overflow-hidden">
@@ -358,8 +365,6 @@
         </form>
 
         <!-- Form register -->
-
-        <!-- FORM REGISTER -->
         <form id="registerForm" onsubmit="handleRegister(event)" class="hidden space-y-4">
           <div>
             <h2 class="editorial-title text-3xl md:text-4xl font-semibold text-forest">Buat Akun Warga</h2>
@@ -399,11 +404,6 @@
         </form>
 
         <div class="mt-6 pt-5 border-t border-forest/10 flex items-center justify-between gap-3 text-xs text-stoneMuted">
-
-
-        <!-- Opsi Masuk Tamu -->
-        <div class="mt-6 pt-5 border-t border-forest/10 flex items-center justify-between text-xs text-stoneMuted">
-
           <span>Ingin langsung melihat peta publik?</span>
           <button type="button" onclick="loginAsGuest()" class="font-bold text-forest underline underline-offset-4 hover:text-emerald-800 shrink-0">
             Lanjut sebagai Tamu &rarr;
@@ -425,20 +425,6 @@
       <div class="relative max-w-6xl mx-auto px-6 pt-6 pb-20">
         <nav class="flex flex-wrap items-center justify-between gap-3">
           <a href="#" class="flex items-center gap-2.5">
-
-  <!-- HALAMAN UTAMA CIVICRADAR: disembunyikan sampai login -->
-  <div id="mainScreen" class="hidden">
-  <!-- HERO SECTION -->
-  <header class="relative bg-forest text-cream overflow-hidden rounded-b-[2.5rem] shadow-xl">
-    <div class="absolute inset-0 opacity-35 bg-cover bg-center"
-        style="background-image: url('./malang.jpg');"></div>
-    <div class="absolute inset-0 bg-gradient-to-b from-forest/80 via-forest/65 to-forest"></div>
-
-    <div class="relative max-w-6xl mx-auto px-6 pt-6 pb-20">
-      <!-- Navigasi -->
-      <nav class="flex items-center justify-between gap-4">
-        <a href="#" class="flex items-center gap-2.5">
-            //Mini Logo SVG  nanti diganti
             <svg class="w-7 h-7 text-cream" viewBox="0 0 36 36" fill="none">
               <circle cx="18" cy="18" r="13" stroke="currentColor" stroke-width="1.5" stroke-dasharray="3 3" opacity="0.6"/>
               <path d="M18 10C15.2386 10 13 12.2386 13 15C13 18.75 18 24 18 24C18 24 23 18.75 23 15C23 12.2386 20.7614 10 18 10Z" fill="#F5F2E8"/>
@@ -716,20 +702,6 @@
       </div>
     </footer>
   </div>
-=======
-  <!-- Footer -->
-  <footer class="max-w-6xl mx-auto px-6 py-10 border-t border-forest/15 flex flex-col md:flex-row items-center justify-between gap-4 text-xs text-stoneMuted">
-    <div class="flex flex-wrap items-center justify-center md:justify-start gap-2">
-      <span class="editorial-title text-xl font-bold text-forest">CivicRadar.</span>
-      <span>Transparansi Layanan Publik Berbasis Geolokasi</span>
-    </div>
-    <div class="text-center md:text-right">
-      Techcomfest 2027 &bull; Smart Governance &amp; Public Service (SDGs 16)
-    </div>
-  </footer>
-  <!-- PENUTUP DASHBOARD -->
-</div>
->>>>>>> 1b2cc3cb2c6988cd05f576f13538f28c865acb54
 
   <!-- LIGHTBOX -->
   <div id="lightbox" class="hidden fixed inset-0 z-[9999] bg-black/85 flex items-center justify-center p-4" onclick="closeLightbox()">
@@ -1356,107 +1328,5 @@
       };
     })();
   </script>
-<<<<<<< HEAD
   </body>
   </html>
-=======
-  <script>
-  // TRANSISI HALAMAN PEMBUKA KE LOGIN
-  function startCivicRadar() {
-    const welcome = document.getElementById('welcomeScreen');
-    const auth = document.getElementById('authScreen');
-    if (!welcome || !auth) return;
-    welcome.classList.add('welcome-exit');
-    setTimeout(() => {
-      welcome.classList.add('hidden');
-      auth.classList.remove('hidden');
-      auth.classList.add('auth-show');
-      window.scrollTo(0, 0);
-    }, 850);
-  }
-
-  function switchAuthTab(tab) {
-    const loginForm = document.getElementById('loginForm');
-    const registerForm = document.getElementById('registerForm');
-    const loginBtn = document.getElementById('tabLoginBtn');
-    const registerBtn = document.getElementById('tabRegisterBtn');
-    document.getElementById('authAlert').classList.add('hidden');
-    const isLogin = tab === 'login';
-    loginForm.classList.toggle('hidden', !isLogin);
-    registerForm.classList.toggle('hidden', isLogin);
-    loginBtn.className = isLogin
-      ? 'px-5 py-2 rounded-full text-xs font-bold bg-forest text-cream transition'
-      : 'px-5 py-2 rounded-full text-xs font-bold text-stoneMuted hover:text-forest transition';
-    registerBtn.className = !isLogin
-      ? 'px-5 py-2 rounded-full text-xs font-bold bg-forest text-cream transition'
-      : 'px-5 py-2 rounded-full text-xs font-bold text-stoneMuted hover:text-forest transition';
-  }
-
-  function showAuthMessage(message, success = false) {
-    const box = document.getElementById('authAlert');
-    box.textContent = message;
-    box.className = success
-      ? 'mb-5 px-4 py-3 rounded-2xl text-xs font-medium border border-emerald-200 bg-emerald-50 text-emerald-800'
-      : 'mb-5 px-4 py-3 rounded-2xl text-xs font-medium border border-red-200 bg-red-50 text-red-700';
-  }
-
-  // Registrasi demo disimpan di browser perangkat ini.
-  function handleRegister(event) {
-    event.preventDefault();
-    const name = document.getElementById('regName').value.trim();
-    const domicile = document.getElementById('regDomicile').value.trim();
-    const email = document.getElementById('regEmail').value.trim().toLowerCase();
-    const password = document.getElementById('regPassword').value;
-    if (!name || !domicile || !email || password.length < 6) {
-      showAuthMessage('Lengkapi semua data. Kata sandi minimal 6 karakter.');
-      return;
-    }
-    const users = JSON.parse(localStorage.getItem('civicRadarUsers') || '[]');
-    if (users.some(user => user.email === email)) {
-      showAuthMessage('Email sudah terdaftar. Silakan masuk.');
-      return;
-    }
-    users.push({ name, domicile, email, password });
-    localStorage.setItem('civicRadarUsers', JSON.stringify(users));
-    document.getElementById('loginEmail').value = email;
-    document.getElementById('loginPassword').value = '';
-    switchAuthTab('login');
-    showAuthMessage('Akun berhasil dibuat. Silakan masuk.', true);
-  }
-
-  function handleLogin(event) {
-    event.preventDefault();
-    const email = document.getElementById('loginEmail').value.trim().toLowerCase();
-    const password = document.getElementById('loginPassword').value;
-    const users = JSON.parse(localStorage.getItem('civicRadarUsers') || '[]');
-    const user = users.find(item => item.email === email && item.password === password);
-    if (!user) {
-      showAuthMessage('Email atau kata sandi salah. Jika belum punya akun, silakan daftar.');
-      return;
-    }
-    masukDashboard(user.name);
-  }
-
-  function loginAsGuest() { masukDashboard('Tamu'); }
-
-  function masukDashboard(name) {
-    document.getElementById('authScreen').classList.add('hidden');
-    document.getElementById('authScreen').classList.remove('auth-show');
-    document.getElementById('mainScreen').classList.remove('hidden');
-    document.getElementById('navUserName').textContent = name;
-    document.getElementById('userAvatarInitial').textContent = name.charAt(0).toUpperCase();
-    window.scrollTo(0, 0);
-    setTimeout(() => map.invalidateSize(), 300);
-  }
-
-  function logoutUser() {
-    document.getElementById('mainScreen').classList.add('hidden');
-    document.getElementById('authScreen').classList.remove('hidden');
-    document.getElementById('authScreen').classList.add('auth-show');
-    document.getElementById('loginPassword').value = '';
-    switchAuthTab('login');
-    window.scrollTo(0, 0);
-  }
-  </script>
-</body>
-</html>
