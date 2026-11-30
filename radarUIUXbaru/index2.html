@@ -971,7 +971,110 @@
       }
       isSatellite = !isSatellite;
     }
+    // ========== STORAGE & SEED DATA ==========
+  function saveReports() {
+    try {
+      const serializable = reports.map(({ marker, ...rest }) => ({
+        ...rest,
+        time: rest.time instanceof Date ? rest.time.toISOString() : rest.time
+      }));
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(serializable));
+    } catch (_) {
+      // Jika kuota localStorage penuh karena foto besar, tetap lanjut di memori
+    }
+  }
 
+  function createReportMarker(r) {
+    return L.marker([r.lat, r.lng], { icon: makeReportIcon(r.status) })
+      .bindPopup(popupHTML(r));
+  }
+
+  function loadStoredReports() {
+    try {
+      const raw = JSON.parse(localStorage.getItem(STORAGE_KEY) || 'null');
+      if (!Array.isArray(raw) || raw.length === 0) return false;
+      reports = raw.map((item) => {
+        const obj = {
+          ...item,
+          votes: Number(item.votes) || 0,
+          time: new Date(item.time || Date.now())
+        };
+        obj.marker = createReportMarker(obj);
+        return obj;
+      });
+      nextId = Math.max(...reports.map((r) => Number(r.id) || 0), 0) + 1;
+      return true;
+    } catch (_) {
+      return false;
+    }
+  }
+
+  function loadSeedData() {
+    reports.forEach((r) => {
+      if (r.marker && map.hasLayer(r.marker)) map.removeLayer(r.marker);
+    });
+
+    const baseLat = userLat;
+    const baseLng = userLng;
+    const samples = [
+      {
+        title: 'Guiding block terhalang pot & pedagang',
+        category: 'Fasilitas Difabel',
+        reporter: 'Kelompok 4 Radar',
+        desc: 'Jalur pemandu tunanetra terputus sekitar 15 meter dekat area halte dan persimpangan.',
+        status: 'Menunggu',
+        lat: baseLat + 0.0014,
+        lng: baseLng + 0.0016,
+        votes: 12,
+        photos: [],
+        time: new Date(Date.now() - 1000 * 60 * 95)
+      },
+      {
+        title: 'Lampu PJU redup di ruas jalan lingkungan',
+        category: 'Penerangan Jalan',
+        reporter: 'Raka Pratama',
+        desc: 'Pencahayaan minim saat malam hari sehingga rawan pejalan kaki dan pengendara.',
+        status: 'Diproses',
+        lat: baseLat - 0.0012,
+        lng: baseLng + 0.0019,
+        votes: 8,
+        photos: [],
+        time: new Date(Date.now() - 1000 * 60 * 240)
+      },
+      {
+        title: 'Saluran drainase tersumbat sedimen daun',
+        category: 'Drainase & Banjir',
+        reporter: 'Siti Rahma',
+        desc: 'Air menggenang ke tepi jalan saat hujan deras; pembersihan rutin sudah dilakukan.',
+        status: 'Selesai',
+        lat: baseLat + 0.0009,
+        lng: baseLng - 0.0017,
+        votes: 15,
+        photos: [],
+        time: new Date(Date.now() - 1000 * 60 * 600)
+      }
+    ];
+
+    reports = samples.map((s, idx) => {
+      const obj = { id: idx + 1, ...s };
+      obj.marker = createReportMarker(obj);
+      return obj;
+    });
+    nextId = reports.length + 1;
+    saveReports();
+    renderReports();
+  }
+
+  function clearAllReports() {
+    reports.forEach((r) => {
+      if (r.marker && map.hasLayer(r.marker)) map.removeLayer(r.marker);
+    });
+    reports = [];
+    nextId = 1;
+    activeFilter = null;
+    localStorage.removeItem(STORAGE_KEY);
+    renderReports();
+  }~
     // ========== FOTO BUKTI ==========
     function showPhotoError(msg) {
       const el = document.getElementById('photoError');
@@ -1231,6 +1334,7 @@
       r.marker.openPopup();
       document.getElementById('radarMap').scrollIntoView({ behavior: 'smooth', block: 'center' });
     }
+    
 
     // ========== START ==========
     renderReports();
