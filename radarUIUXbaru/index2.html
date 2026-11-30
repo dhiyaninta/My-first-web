@@ -71,7 +71,9 @@
 .welcome-logo {
   width: 100x;
   height: 100px;
-  min-width: 50px;
+  min-width: 100px;
+  min-height: 100px;
+  flex: 0 0 110px;
   flex-shrink: 0;
   
   display: flex;
@@ -454,14 +456,14 @@
 
           <div class="pt-2">
             <label for="loginEmail" class="block text-[11px] uppercase tracking-wider text-stoneMuted font-bold mb-1.5 ml-3">Alamat Email</label>
-            <input type="email" id="loginEmail" required placeholder="nama@email.com"
+            <input type="email" id="loginEmail" required placeholder="AlamakMnThn@gmail.com"
               class="w-full px-5 py-3.5 rounded-full bg-cream/60 border border-forest/20 text-sm text-forest placeholder:text-stoneMuted/50 focus:outline-none focus:border-forest transition" />
           </div>
 
           <div>
             <label for="loginPassword" class="block text-[11px] uppercase tracking-wider text-stoneMuted font-bold mb-1.5 ml-3">Kata Sandi</label>
-            <input type="password" id="loginPassword" required placeholder="********"
-              class="w-full px-5 py-3.5 rounded-full bg-cream/60 border border-forest/20 text-sm text-forest placeholder:text-stoneMuted/50 focus:outline-none focus:border-forest transition" />
+            <input type="password" id="loginPassword" required placeholder="******"
+              class="w-full px-5 py-3.5 rounded-full bg-cream/60 border border-forest/20 text-sm text-forest placeholder:text-stoneMuted/50 focus:outline-none focus:border-forest transition" /> 
           </div>
 
           <button type="submit"
@@ -535,11 +537,11 @@
       <nav class="flex items-center justify-between gap-4">
          <a href="#" class="flex items-center gap-2.5">
             <!--Mini Logo SVG  nanti diganti-->
-            <svg class="w-7 h-7 text-cream" viewBox="0 0 36 36" fill="none">
-              <circle cx="18" cy="18" r="13" stroke="currentColor" stroke-width="1.5" stroke-dasharray="3 3" opacity="0.6"/>
-              <path d="M18 10C15.2386 10 13 12.2386 13 15C13 18.75 18 24 18 24C18 24 23 18.75 23 15C23 12.2386 20.7614 10 18 10Z" fill="#F5F2E8"/>
-              <circle cx="18" cy="15" r="2" fill="#142218"/>
-            </svg>
+            <div class="relative z-10 flex items-center gap-3.5">
+              <div class="w-12 h-12 rounded-2xl bg-cream/10 border border-cream/20 backdrop-blur-md flex items-center justify-center shrink-0 overflow-hidden">
+                <img src="./IMG-20261129-WA0001.jpg" alt="Logo CivicRadar" class="w-full h-full object-cover"/>
+              </div>
+            </div>
 
         <a href="#" class="editorial-title text-2xl md:text-3xl font-semibold tracking-tight text-cream">
           CivicRadar.
