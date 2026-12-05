@@ -1478,7 +1478,7 @@
   // Blok ini ditambahkan di akhir halaman. Kode HTML/CSS/JS di atas tidak
   // diubah; fungsi yang perlu terhubung ke server didefinisikan ulang di sini.
   // =====================================================================
-  const CR_API_BASE = window.CR_API_BASE || 'http://localhost:3000'; // ganti saat deploy
+  const CR_API_BASE = window.CR_API_BASE || '  https://task-humorless-payback.ngrok-free.dev'; // ganti saat deploy
   const CR_TOKEN_KEY = 'civicRadarToken';
   let currentUser = null;      // null = tamu / belum masuk
   let crLoading = false;
@@ -1491,6 +1491,7 @@
       res = await fetch(CR_API_BASE + '/api' + path, {
         method,
         headers: {
+          'ngrok-skip-browser-warning': '1',
           ...(body && { 'Content-Type': 'application/json' }),
           ...(token && { Authorization: 'Bearer ' + token })
         },

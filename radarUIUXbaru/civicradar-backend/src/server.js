@@ -21,7 +21,7 @@ const allowed = (process.env.CORS_ORIGINS || '').split(',').map((s) => s.trim())
 app.use(cors({
   origin: (origin, cb) => (!origin || allowed.includes(origin) ? cb(null, true) : cb(null, false)),
   methods: ['GET', 'POST', 'PATCH', 'DELETE'],
-  allowedHeaders: ['Content-Type', 'Authorization'],
+  allowedHeaders: ['Content-Type', 'Authorization', 'ngrok-skip-browser-warning'],
   maxAge: 600
 }));
 
