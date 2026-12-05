@@ -31,6 +31,7 @@ const authLimiter = rateLimit({ windowMs: 15 * 60 * 1000, limit: 20, standardHea
   message: { error: 'Terlalu banyak percobaan. Coba lagi dalam 15 menit.' } });
 
 // Parser global kecil (20 KB). POST /api/reports memakai parser 6 MB sendiri.
+app.post('/api/reports', express.json({ limit: '6mb' }));
 app.use(express.json({ limit: '20kb' }));
 
 app.use('/uploads', express.static(UPLOAD_DIR, {
