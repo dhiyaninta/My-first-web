@@ -39,6 +39,18 @@
   </script>
 
   <style>
+  img[src*="IMG-20261129-WA0001.jpg"] {
+    /* Potong bagian atas dan bawah secara seimbang agar logo tetap di tengah */
+    clip-path: inset(12% 8% 25% 8% round 22%);
+    
+    /* Perbesar sedikit agar mengisi ruang yang terpotong dan posisi tetap center */
+    transform: scale(1.22);
+    transform-origin: center 44%;
+    object-fit: cover;
+  }
+</style>
+
+  <style>
 
 /*Hal pembuka civic */
 #welcomeScreen {
@@ -48,7 +60,7 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  background: #142218;
+  background: #1b3c2d;
   overflow: hidden;
 }
 
@@ -58,7 +70,7 @@
   align-items: center;
   text-align: center;
   padding: 24px;
-  color: #F5F2E8;
+  color: #d0d8d4;
 }
 
 .welcome-brand {
@@ -80,7 +92,7 @@
   align-items: center;
   justify-content: center;
 
-  background: #F5F2E8;
+  background: #fff0dd;
   border: none;
   border-radius: 25px;
   overflow: hidden;
@@ -98,6 +110,21 @@
   width: 75px;
   height: 75px;
 }
+*:has(> img.logo-kecil) {
+  background-color: #FDF3E7 !important;
+  overflow: hidden !important;
+}
+
+img.logo-kecil {
+  width: 100% !important;
+  height: 100% !important;
+  /* Memotong area teks bawah sehingga hanya fokus pada ikon daun & pin di tengah */
+  clip-path: inset(10% 15% 42% 15% round 16%) !important;
+  transform: scale(1.38) !important;
+  transform-origin: center 15% !important;
+  object-fit: cover !important;
+}
+
 
 .welcome-brand-name {
   font-family: 'Plus Jakarta Sans', sans-serif;
@@ -141,15 +168,15 @@
   margin-top: 32px;
   padding: 13px 25px;
   border-radius: 999px;
-  background: #F5F2E8;
-  color: #142218;
+  background: #FDF3E7;
+  color: #102a1f;
   font-size: 13px;
   font-weight: 700;
   transition: all 0.3s ease;
 }
 
 .welcome-button:hover {
-  background: white;
+  background: rgb(224, 209, 200);
   transform: translateY(-3px);
 }
 
@@ -235,9 +262,10 @@
   }
 }
 
+
     body {
-      background-color: #F5F2E8;
-      color: #142218;
+      background-color: #cec9b7;
+      color: #2b4c35;
       font-family: 'Plus Jakarta Sans', sans-serif;
     }
 
@@ -404,7 +432,8 @@
         <!-- Logo Brand CivicRadar -->
         <div class="relative z-10 flex items-center gap-3.5">
           <div class="w-12 h-12 rounded-2xl bg-cream/10 border border-cream/20 backdrop-blur-md flex items-center justify-center shrink-0 overflow-hidden">
-          <img src="./IMG-20261129-WA0001.jpg" alt="Logo CivicRadar" class="w-full h-full object-cover"/>
+         <!-- Ubah bagian img di halaman login menjadi seperti ini -->
+          <img src="./IMG-20261129-WA0001.jpg" alt="Logo CivicRadar" class="logo-kecil">
           </div>
           <div>
             <span class="font-sans text-2xl font-bold tracking-tight text-cream block leading-none">CivicRadar.</span>
