@@ -16,12 +16,15 @@ if (process.env.TRUST_PROXY) app.set('trust proxy', Number(process.env.TRUST_PRO
 // Foto harus bisa dimuat dari origin frontend -> izinkan cross-origin resource
 app.use(helmet({ crossOriginResourcePolicy: { policy: 'cross-origin' } }));
 app.use(compression());
+app.use((req, _res, next) => {
+  console.log(new Date().toLocaleTimeString(), req.method, req.url, '| origin:', req.headers.origin || '-');
+  next();
+});
 
 const allowed = (process.env.CORS_ORIGINS || '').split(',').map((s) => s.trim()).filter(Boolean);
 app.use(cors({
   origin: (origin, cb) => (!origin || allowed.includes(origin) ? cb(null, true) : cb(null, false)),
   methods: ['GET', 'POST', 'PATCH', 'DELETE'],
-  allowedHeaders: ['Content-Type', 'Authorization', 'ngrok-skip-browser-warning'],
   maxAge: 600
 }));
 
