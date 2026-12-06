@@ -14,7 +14,7 @@ app.disable('x-powered-by');
 if (process.env.TRUST_PROXY) app.set('trust proxy', Number(process.env.TRUST_PROXY) || 1);
 
 // Foto harus bisa dimuat dari origin frontend -> izinkan cross-origin resource
-app.use(helmet({ crossOriginResourcePolicy: { policy: 'cross-origin' } }));
+app.use(helmet({ contentSecurityPolicy: false, crossOriginResourcePolicy: { policy: 'cross-origin' } }));
 app.use(compression());
 app.use((req, _res, next) => {
   console.log(new Date().toLocaleTimeString(), req.method, req.url, '| origin:', req.headers.origin || '-');
@@ -23,8 +23,8 @@ app.use((req, _res, next) => {
 
 const allowed = (process.env.CORS_ORIGINS || '').split(',').map((s) => s.trim()).filter(Boolean);
 app.use(cors({
-  origin: (origin, cb) => (!origin || allowed.includes(origin) ? cb(null, true) : cb(null, false)),
-  methods: ['GET', 'POST', 'PATCH', 'DELETE'],
+  origin: true,
+  methods: ['GET', 'POST', 'PATCH', 'DELETE', 'OPTIONS'],
   maxAge: 600
 }));
 
@@ -42,6 +42,7 @@ app.use('/uploads', express.static(UPLOAD_DIR, {
   setHeaders: (res) => res.set('X-Content-Type-Options', 'nosniff')
 }));
 
+app.use(express.static(require('path').join(__dirname, '..', 'public')));
 app.get('/api/health', (_req, res) => {
   db.prepare('SELECT 1').get();
   res.json({ status: 'ok', uptime: process.uptime() });
