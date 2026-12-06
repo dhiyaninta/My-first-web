@@ -14,7 +14,11 @@ app.disable('x-powered-by');
 if (process.env.TRUST_PROXY) app.set('trust proxy', Number(process.env.TRUST_PROXY) || 1);
 
 // Foto harus bisa dimuat dari origin frontend -> izinkan cross-origin resource
-app.use(helmet({ contentSecurityPolicy: false, crossOriginResourcePolicy: { policy: 'cross-origin' } }));
+app.use(helmet({
+  contentSecurityPolicy: false,
+  crossOriginResourcePolicy: { policy: 'cross-origin' },
+  referrerPolicy: { policy: 'strict-origin-when-cross-origin' }
+}));
 app.use(compression());
 app.use((req, _res, next) => {
   console.log(new Date().toLocaleTimeString(), req.method, req.url, '| origin:', req.headers.origin || '-');
