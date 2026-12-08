@@ -1,0 +1,8 @@
+jalankan-server.bat
+
+@echo off
+set PATH=D:\node js 2\Node js-22;%PATH%
+cd /d "%~dp0"
+node -v
+npm start
+pause
