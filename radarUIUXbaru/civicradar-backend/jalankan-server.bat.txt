@@ -1,4 +1,4 @@
-jalankan-server.bat
+x   jalankan-server.bat
 
 @echo off
 set PATH=D:\node js 2\Node js-22;%PATH%
